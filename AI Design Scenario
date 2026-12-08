@@ -1,1 +1,105 @@
+AI Design Scenario - Credit Card Fraud Detection
 
+1. What are the features?
+
+The features are the pieces of information that the model would use to identify potentially fraudulent credit card transactions. Based on
+the Kaggle dataset, I would use:
+- Amount - The amount of money spent in each transaction.
+- Time - The amount of time that has passed since the first transaction in the dataset.
+- V1-V28 - Anonymized transaction features that could help the model recognize patterns connected to fraudulent activity.
+
+The Class variable would not be used as an input because it is the outcome that the model is trying to predict.
+____________________________________________________________________________________________________________________________________________
+
+2. What is the label?
+
+The label would be the Class variable in the Credit Card Fraud Detection dataset. The model would learn to classify each transaction into
+one of two categories:
+- 0 = Legitimate transaction
+- 1 = Fraudulent transaction
+
+The goal is to determine whether a new credit card transaction is fraudulent or legitimate.
+____________________________________________________________________________________________________________________________________________
+
+3. What would training data contain?
+
+The training data would contain historical credit card transactions along with their transaction amounts, time, V1-V28 features, and
+known fraud results. The Kaggle dataset contains 284,807 transactions, with 492 fraudulent transactions and 284,315 legitimate
+transactions. I would use a portion of these transactions to train the model. Since fraud is much less common, it is important to make
+sure the training data contains examples of both types of transactions. This would allow the model to learn the differences between them.
+____________________________________________________________________________________________________________________________________________
+
+4. Why should testing data be kept separate?
+
+Testing data should be kept separate because the model needs to be evaluated on data that it has never seen before. If the same data
+was used for both training and testing, the model might perform well simply because it has already learned those specific examples.
+Keeping the testing data separate gives a more accurate understanding of how well the model could perform on new transactions.
+____________________________________________________________________________________________________________________________________________
+
+5. What could be a false positive?
+
+A false positive would occur if the model classified a legitimate transaction (Class = 0) as fraudulent (predicted Class = 1).
+For example, a customer might make a large purchase that is completely legitimate, but the model could flag it as suspicious. This
+could cause the transaction to be delayed or blocked and create an inconvenience for the customer.
+____________________________________________________________________________________________________________________________________________
+
+6. What could be a false negative?
+
+A false negative would occur if the model classified a fraudulent transaction (Class = 1) as legitimate (predicted Class = 0).
+For example, someone using a stolen credit card might make a small purchase that appears similar to a normal transaction. If the
+model fails to identify it as fraud, the purchase could go through and cause financial losses.
+____________________________________________________________________________________________________________________________________________
+
+7. Would precision or recall be more important?
+
+I would consider recall to be more important for credit card fraud detection. Recall measures how many of the actual fraudulent
+transactions the model correctly identifies, while precision measures how many of the transactions flagged as fraud are actually
+fraudulent. Since only 492 out of 284,807 transactions in the dataset are fraudulent, it is important that the model does not overlook
+these transactions. Missing an actual fraudulent transaction could cause financial losses for both the financial company and its
+customers. However, precision is still important because incorrectly flagging too many legitimate transactions could inconvenience
+customers and increase the amount of work for fraud prevention teams. I would prioritize recall while still maintaining a reasonable
+level of precision.
+____________________________________________________________________________________________________________________________________________
+
+8. What types of poor-quality data could affect this model?
+
+Some possible data-quality problems include:
+1. Missing or inaccurate values - Incorrect transaction amounts, times, or missing V1-V28 values could make it harder for the model
+   to recognize patterns.
+2. Incorrect labels - A fraudulent transaction could be recorded as legitimate if the fraud was never reported or detected.
+3. Duplicate records - Repeated copies of the same transaction could give certain patterns too much importance during training.
+4. Imbalanced data - Only about 0.17% of the transactions in the dataset are fraudulent. This could cause the model to focus more on
+   identifying legitimate transactions instead of detecting fraud.
+5. Limited information - The dataset does not provide customer identities, merchant details, or purchase locations. This limits the
+   types of spending patterns the model can examine.
+
+These are potential problems, not confirmed missing values, duplicate records, or labeling errors in the dataset.
+____________________________________________________________________________________________________________________________________________
+
+9. What could cause this model to overfit?
+
+The model could overfit if it learns very specific patterns in the historical transactions instead of learning patterns that apply
+to new transactions. For example, if I used a decision tree with too many branches, it might learn very specific combinations of
+Amount, Time, and V1-V28 values that only occur in a few fraudulent transactions. Since there are only 492 fraud examples, the model
+could memorize some of them instead of learning how to recognize fraud in general. Duplicate records appearing in both the training
+and testing data could also make the model appear more accurate than it actually is. I could reduce overfitting by limiting the
+complexity of the model, checking for duplicates, and evaluating it using separate testing data.
+____________________________________________________________________________________________________________________________________________
+
+10. What would make you trust or not trust the model's predictions?
+
+I would trust the model more if it performed well on separate testing data and was able to correctly identify a large portion of
+the fraudulent transactions without incorrectly flagging too many legitimate ones. I would look at recall, precision, and the
+confusion matrix to understand the types of mistakes the model is making. I would also want to see consistent results on newer
+transaction data because fraud patterns can change over time.
+
+I would not trust the model based on accuracy alone. For example, a model that classified every transaction in this dataset as
+legitimate would have an accuracy of about 99.83%, even though it would not identify a single fraudulent transaction. I would also
+have less trust in a model that performed much better on training data than testing data or was trained on inaccurate information.
+Since incorrect predictions could cause financial losses or inconvenience customers, I would still have employees review suspicious
+transactions when necessary instead of relying entirely on the model.
+____________________________________________________________________________________________________________________________________________
+
+Source:
+Machine Learning Group - ULB. Credit Card Fraud Detection. Kaggle.
+https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
