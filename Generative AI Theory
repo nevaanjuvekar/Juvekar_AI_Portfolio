@@ -1,1 +1,344 @@
+Generative AI Theory - Business Applications and Critical Evaluation
 
+Overview
+This project explores how generative AI works and how it could be used to solve everyday business problems. The main focus is on
+customer service, marketing, data analysis, and decision-making. The AI tool used for the demonstrations is ChatGPT by OpenAI.
+The prompts and example responses are presented in text rather than screenshots. The evaluations are draft interpretations for
+personal review; the sales calculations are separately checked using the original numbers.
+____________________________________________________________________________________________________________________________________________
+
+Part A - Understanding Generative AI
+
+1. Generative AI vs. Traditional AI
+
+Traditional AI often focuses on identifying patterns, making predictions, or classifying information. Generative AI focuses on
+creating new content based on patterns it has learned. For example, a traditional machine learning model could classify a credit
+card transaction as fraudulent or legitimate. A generative AI tool could write an email to a customer explaining why a transaction
+was flagged. Both approaches can use machine learning, but their main purposes are different.
+
+2. Large Language Models
+
+A Large Language Model (LLM) is a type of AI model trained on large amounts of data to process and generate language. It learns
+relationships between words and other pieces of text, allowing it to answer questions, summarize information, and generate content.
+Two examples are the GPT family developed by OpenAI and the Claude family developed by Anthropic.
+
+3. Training and Inference
+
+Training is the process where a model learns patterns from data by adjusting its internal parameters. For example, a language
+model could learn to predict the next part of a sentence by practicing on many examples of text.
+
+Inference is when an already trained model uses what it learned to respond to new information. For example, when a customer
+asks ChatGPT to write an email, the model generates a response using its existing parameters. It does not need to be retrained
+each time someone asks a question.
+
+4. Tokens and Transformers
+
+Tokens are smaller pieces of text that a language model processes. A token could be a word, part of a word, or punctuation.
+A transformer uses a mechanism called attention to determine how relevant different tokens are to one another. For example,
+in the sentence "The customer returned the jacket because it was too small," attention can help the model connect "it" with
+"jacket." This helps the model understand relationships within the text instead of treating every word separately.
+
+5. AI Applications
+
+An LLM is the underlying model that processes and generates language. An AI application is the product that allows people to
+use that model and may provide additional features. ChatGPT is an example of an application that uses language models from
+OpenAI and can also provide features such as file analysis and web search when available.
+____________________________________________________________________________________________________________________________________________
+
+Part B - Practical Generative AI Demonstrations
+
+The following prompts and AI-generated example outputs were prepared with ChatGPT in this interaction. They are not transcripts
+of separate historical chats. All business scenarios and sales figures below are fictional.
+
+1. Writing - Customer Service Email
+
+Prompt:
+Write a professional email to a customer whose online order has been delayed. The purpose is to apologize and explain the
+situation without making promises that the business cannot keep. Use a polite, understanding tone, keep the email under
+150 words, and do not invent a delivery date or reason for the delay.
+
+AI-generated output:
+
+Subject: Update on Your Order
+
+Dear Customer,
+
+We apologize for the delay with your recent order and understand how frustrating it can be to wait longer than expected.
+
+We are reviewing the status of your order and will provide an update once more information is available. We appreciate your
+patience and understanding during this time.
+
+If you have any questions or would like to discuss your order, please contact our customer service team. We would be happy
+to assist you.
+
+Thank you for your understanding and for choosing our business.
+
+Best regards,
+Customer Service Team
+
+Evaluation:
+One improvement I would make is to include the customer's name and order number, if available. This would make the email
+more personal and help the customer identify which order the email is referring to. I would also confirm that the team is
+actually reviewing the order before sending the email.
+____________________________________________________________________________________________________________________________________________
+
+2. Summarization - Customer Feedback
+
+Prompt:
+Summarize the following passage in exactly three bullet points. Include the main complaints, positive feedback, and
+management's objective. Do not add information that is not in the passage.
+
+"A clothing retailer received an increasing number of customer complaints about incorrect sizing and zipper quality.
+Customers appreciated the comfortable fabric and fast delivery. Some customers also reported that the product photographs
+did not accurately represent the actual clothing colors. Management wants to identify the most important issues before
+planning product improvements."
+
+AI-generated output:
+- Customers increasingly complained about incorrect sizing and zipper quality, and some reported inaccurate product colors
+  in photographs.
+- Customers appreciated the comfortable fabric and fast delivery.
+- Management wants to identify the main issues before planning product improvements.
+
+Evaluation:
+The summary accurately represents the original passage because it includes all three complaints, the positive feedback, and
+management's goal. It does not add any new information or claim that one complaint is more common than another. The passage
+does not provide complaint counts, so the summary cannot determine which issue should be addressed first.
+____________________________________________________________________________________________________________________________________________
+
+3. Data Analysis - Monthly Product Sales
+
+Prompt:
+Analyze the following fictional monthly sales figures: Laptop 100 to 90, Tablet 80 to 92, Headphones 120 to 96, and
+Keyboard 60 to 66. Calculate the change in sales and percentage change for each product using
+((Current Month - Previous Month) / Previous Month) x 100. Present the results in a table, identify the largest
+percentage decline, and explain one limitation. Treat the numbers as units sold and do not assume a cause for any change.
+
+AI-generated output:
+
+Product       Previous Month    Current Month    Change (Units)    Percentage Change
+Laptop        100               90               -10               -10%
+Tablet         80               92               +12               +15%
+Headphones    120               96               -24               -20%
+Keyboard       60               66                +6               +10%
+
+Headphones experienced the largest percentage decline at 20%. One limitation is that the data only covers two months,
+so it cannot establish a long-term trend or explain why sales changed.
+
+Separate calculation check:
+
+Laptop:     90 - 100 = -10;  (-10 / 100) x 100 = -10%
+Tablet:     92 - 80  = +12;  (12 / 80) x 100 = +15%
+Headphones: 96 - 120 = -24;  (-24 / 120) x 100 = -20%
+Keyboard:   66 - 60  = +6;   (6 / 60) x 100 = +10%
+
+All four changes and percentages match the AI output. Headphones had the largest percentage decline.
+
+Additional business insight:
+Total units sold decreased from 360 to 344, a decrease of 16 units or approximately 4.44%. This is calculated using
+(344 - 360) / 360 x 100. Even though two products experienced sales growth, the declines in laptops and headphones
+were larger in total. However, without prices or costs, this does not tell us how revenue or profit changed.
+____________________________________________________________________________________________________________________________________________
+
+4. Brainstorming - Reducing Clothing Size Complaints
+
+Prompt:
+Generate five low-cost ideas an online clothing retailer could use to reduce customer complaints about incorrect sizing.
+Give a short explanation of the potential benefit of each idea. Focus on changes that a small business could realistically
+implement without expensive technology.
+
+AI-generated output:
+1. Create product-specific size charts - Actual garment measurements help customers compare products with clothing they own.
+2. Add measuring instructions - A short guide explains how to measure the chest, waist, and other relevant areas correctly.
+3. Include fit descriptions - Labels such as slim fit, oversized, or true to size help customers understand how an item fits.
+4. Add sizing questions to customer reviews - Feedback about whether products run small or large helps future customers
+   choose a size.
+5. Track sizing-related returns and complaints - Reviewing the reasons for returns helps identify products with inconsistent
+   measurements or unclear size information.
+
+Evaluation:
+I would consider product-specific size charts the most practical idea. A business could measure its products and update the
+product pages without spending a significant amount of money. This could help customers make better decisions before purchasing
+and potentially reduce returns. I would track sizing complaints and return rates before and after the change to determine
+whether it actually works.
+____________________________________________________________________________________________________________________________________________
+
+5. Reasoning and Information Retrieval - Declining Retail Sales
+
+Prompt:
+Explain two possible reasons why a retailer's sales might decline. For each reason, identify evidence that would support or
+reject it. Recommend a reliable source for checking whether the broader retail market experienced a decline. Clearly separate
+possible explanations from proven facts and do not assume that either explanation is the actual cause.
+
+AI-generated output:
+
+Possible explanation 1: Lower customer demand.
+Customers may be purchasing fewer products because of changing preferences or economic conditions.
+Evidence: Compare website traffic, conversion rates, customer surveys, and industry sales data. A decline across comparable
+retailers could support a broader demand explanation, while stable demand elsewhere could weaken it.
+
+Possible explanation 2: Inventory shortages.
+Popular products may have been out of stock, preventing customers from completing purchases.
+Evidence: Compare inventory records and stockout dates with sales data. If sales fell while popular products were unavailable,
+this could support the explanation. If inventory remained available, the explanation would be less convincing.
+
+Reliable source:
+The U.S. Census Bureau's Monthly Retail Trade reports provide retail sales estimates that can be used to examine broader
+industry trends: https://www.census.gov/retail/sales.html
+
+Evaluation:
+Both explanations are possibilities, not proven facts. I checked that the Census Bureau publishes monthly retail sales
+estimates, including figures adjusted for seasonal effects. This source could help compare the retailer's performance
+with broader trends, but it cannot establish why a particular company's sales declined. I would also need the company's
+own sales, inventory, and customer data before reaching a conclusion.
+____________________________________________________________________________________________________________________________________________
+
+Part C - Evaluating AI-Generated Content
+
+Selected response: Monthly Product Sales Analysis
+
+1. Accuracy
+
+The response was correct based on the fictional sales figures. The separate calculations in Part B confirm all four unit
+changes and percentage changes. Headphones had the largest decline at 20%.
+
+2. Context and Relevance
+
+The AI followed the instructions by providing a table, calculating the changes, identifying the largest decline, and
+explaining a limitation. It also avoided assuming why sales changed, which was important because the data did not include
+information about customer demand, inventory, or pricing.
+
+3. Limitations
+
+One weakness is that the response focuses on individual products and does not show the overall change in sales. The total
+decrease of approximately 4.44% gives management a better understanding of the overall performance. Another limitation
+is that unit sales do not necessarily reflect revenue or profitability.
+
+4. Hallucinations and Verification
+
+I did not identify a mathematical error in the response. The calculations can be checked directly using the original
+numbers and the percentage change formula, as shown in Part B. No external sales figures were needed because the data
+was fictional. I would not treat any explanation for the decline as a fact without additional evidence.
+
+5. Human Judgment
+
+Before using this analysis in a real business, I would confirm that the sales figures were accurate and that both months
+were measured consistently. I would add the overall sales change and examine revenue, profit margins, inventory, and
+historical trends. I would use AI to help organize the information, but I would not make a business decision based only
+on the AI response.
+____________________________________________________________________________________________________________________________________________
+
+Part D - Generative AI System Architecture
+
+1. Identify the System
+
+Application: ChatGPT
+Developer: OpenAI
+Model family: OpenAI GPT family
+
+ChatGPT is an AI application designed to help users complete tasks such as answering questions, generating content,
+summarizing documents, and analyzing information. The specific model used can vary depending on the application settings
+and available models. The analysis here focuses on the general system rather than assuming a particular model version.
+
+2. Explain the Technology
+
+Training:
+During initial training, the model learns patterns from large amounts of data by adjusting its internal parameters.
+For a language model, this can involve learning to predict the next token in a sequence.
+
+Post-training:
+After initial training, the model can be further improved using examples, feedback, and other training methods. The
+purpose is to make it better at following instructions, providing useful responses, and handling safety-related situations.
+
+Inference:
+When a user enters a prompt, the trained model processes the available information and generates a response. This is
+different from training because the model is applying what it already learned rather than updating its parameters
+for every request.
+
+Context:
+Context includes the user's prompt, relevant conversation history, available documents, and instructions provided by
+the application. For example, when writing a customer email, the audience and requested tone help determine the response.
+
+External Tools or Data:
+The surrounding application may provide access to web search, calculators, code execution, or uploaded files. These
+tools can supply information or perform calculations that the language model may not reliably handle on its own.
+For example, web search could retrieve a recent retail sales report, and a calculator could verify percentage changes.
+The model generates and interprets language, while the application manages the interface, instructions, tool access,
+and presentation of the results.
+
+3. System Diagram
+
+                         MODEL DEVELOPMENT (before use)
+                    [Training] ---> [Post-training]
+                                           |
+                                           v
+                                     [Trained LLM]
+                                           |
+                                           v
+                         RESPONSE GENERATION (during use)
+
+                              [User Input / Prompt]
+                                           |
+                                           v
+                                  [AI Application]
+                                   /      |      \
+                                  /       |       \
+                         [Context and     |    [External Tools
+                          Instructions]   |     or Data]
+                                  \       |       /
+                                   \      v      /
+                                    [Language Model]
+                                           |
+                                           v
+                                    [Generated Output]
+                                           |
+                                           v
+                                      [Human Review]
+                                           |
+                                           v
+                                  [Use, Edit, or Reject]
+
+The diagram is a simplified conceptual representation. The application combines the prompt with relevant context and
+instructions, and may obtain additional information through tools. The trained model generates the response. A person
+then reviews the output and decides whether it is accurate and appropriate to use. Tool use can involve multiple
+interactions between the application and the model.
+
+4. Foundation Model vs. LLM vs. AI Application
+
+A foundation model is a broadly trained AI model that can be adapted to different tasks. It may process language,
+images, or other types of information. An LLM is a model focused on processing and generating language; many modern
+LLMs are foundation models. An AI application is the complete product that uses one or more models and provides
+features that allow people to interact with them.
+
+For example, a retailer could build a customer service application using a GPT language model. The application could
+connect to an order database, provide the model with the relevant order details, and ask it to draft a customer email.
+The model would generate the language, while the application would manage the order information and user interface.
+An employee could review the email before it is sent.
+____________________________________________________________________________________________________________________________________________
+
+Conclusion
+
+Generative AI can help businesses save time by assisting with writing, summarization, data analysis, and brainstorming.
+However, the quality of the response depends on the information provided, the instructions given, and the accuracy of
+the model. The sales example shows how AI can provide useful analysis, but it also shows why calculations and conclusions
+need to be checked. I would use generative AI as a tool to support business decisions rather than relying on it to make
+important decisions without human review.
+____________________________________________________________________________________________________________________________________________
+
+Sources and Verification
+
+1. OpenAI. How ChatGPT and our foundation models are developed.
+https://help.openai.com/en/articles/7842364-how-chatgpt-and-our-foundation-models-are-developed
+Used to check training, post-training, tokens, and the distinction between training and response generation.
+
+2. U.S. Census Bureau. Monthly Retail Trade - Sales Report.
+https://www.census.gov/retail/sales.html
+Used to verify the availability of official retail sales estimates.
+
+3. ChatGPT (OpenAI). AI-generated demonstrations in this interaction.
+The fictional scenarios and sales figures were supplied as inputs. The prompts and example outputs are included above.
+
+Further technical references (for additional reading):
+Vaswani et al. (2017). Attention Is All You Need. https://arxiv.org/abs/1706.03762
+Anthropic. Claude model information. https://www.anthropic.com/claude
+
+The business recommendations are proposed actions, not measured outcomes. No real customer or company data was used.
