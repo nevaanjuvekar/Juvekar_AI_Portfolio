@@ -1,1 +1,113 @@
+# Credit Risk Prediction Using Decision Tree Classification
 
+## Project Overview
+I created a machine learning model to predict whether a borrower is likely to default on a loan. I chose this topic because credit risk is an important part of finance, especially for banks and other lenders. The goal is to understand how financial information and credit history can help identify higher-risk borrowers.
+
+## Dataset
+I used the [Credit Risk Dataset from Kaggle](https://www.kaggle.com/datasets/laotse/credit-risk-dataset). It contains simulated loan records with information about income, employment, loan amount, home ownership, loan purpose, and credit history. The target variable is loan_status, where 0 means no default and 1 means default.
+
+## Methodology
+I removed duplicate records, handled missing values, and converted categorical variables into numerical values. I used an 80/20 stratified training and testing split. I chose a decision tree because it is easy to understand and shows how different financial factors affect predictions. I limited the tree depth to five and required at least 30 samples per leaf to reduce overfitting.
+
+## Python Implementation
+Save the Kaggle CSV as CreditRiskDataset.csv in your working directory. Install pandas, matplotlib, and scikit-learn before running the code.
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import OneHotEncoder
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+from sklearn.metrics import (
+    accuracy_score, precision_score, recall_score, f1_score,
+    confusion_matrix, ConfusionMatrixDisplay
+)
+
+df = pd.read_csv("CreditRiskDataset.csv")
+print("Dataset shape:", df.shape)
+print(df.head())
+print("Missing values:", df.isna().sum())
+print("Duplicate rows:", df.duplicated().sum())
+
+df = df.drop_duplicates().dropna(subset=["loan_status"])
+features = [
+    "person_income", "person_home_ownership", "person_emp_length",
+    "loan_intent", "loan_amnt", "loan_percent_income",
+    "cb_person_default_on_file", "cb_preson_cred_hist_length"
+]
+X = df[features]
+y = df["loan_status"].astype(int)
+print("Class counts:", y.value_counts())
+
+numeric = X.select_dtypes(include="number").columns.tolist()
+categorical = [c for c in features if c not in numeric]
+
+preprocessor = ColumnTransformer([
+    ("numeric", SimpleImputer(strategy="median"), numeric),
+    ("categorical", Pipeline([
+        ("imputer", SimpleImputer(strategy="most_frequent")),
+        ("encoder", OneHotEncoder(handle_unknown="ignore"))
+    ]), categorical)
+])
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+model = Pipeline([
+    ("preprocessor", preprocessor),
+    ("tree", DecisionTreeClassifier(
+        max_depth=5, min_samples_leaf=30, random_state=42
+    ))
+])
+model.fit(X_train, y_train)
+predictions = model.predict(X_test)
+
+print("Training records:", len(X_train))
+print("Testing records:", len(X_test))
+print("Accuracy:", accuracy_score(y_test, predictions))
+print("Precision:", precision_score(y_test, predictions, zero_division=0))
+print("Recall:", recall_score(y_test, predictions, zero_division=0))
+print("F1 score:", f1_score(y_test, predictions, zero_division=0))
+
+cm = confusion_matrix(y_test, predictions, labels=[0, 1])
+tn, fp, fn, tp = cm.ravel()
+print("TN:", tn, "FP:", fp, "FN:", fn, "TP:", tp)
+ConfusionMatrixDisplay(cm, display_labels=["No default", "Default"]).plot()
+plt.show()
+
+plt.figure(figsize=(24, 12))
+plot_tree(model.named_steps["tree"],
+          feature_names=model.named_steps["preprocessor"].get_feature_names_out(),
+          class_names=["No default", "Default"], filled=True, fontsize=7)
+plt.show()
+
+new_borrower = pd.DataFrame([{
+    "person_income": 50000,
+    "person_home_ownership": "RENT",
+    "person_emp_length": 3,
+    "loan_intent": "PERSONAL",
+    "loan_amnt": 15000,
+    "loan_percent_income": 0.30,
+    "cb_person_default_on_file": "N",
+    "cb_preson_cred_hist_length": 4
+}])
+prediction = model.predict(new_borrower)[0]
+probability = model.predict_proba(new_borrower)[0]
+print("Prediction:", "Default" if prediction == 1 else "No default")
+print("Estimated default probability:", probability[list(model.classes_).index(1)])
+```
+
+## Model Evaluation
+I evaluate the model using accuracy, precision, recall, F1 score, and a confusion matrix. Accuracy shows how often the model is correct overall. Precision shows how many predicted defaults are actual defaults. Recall shows how many actual defaults the model identifies. F1 balances precision and recall.
+
+I consider recall especially important because missing a borrower who eventually defaults could lead to financial losses. False positives also matter because they could cause lenders to reject borrowers who would have repaid their loans. The code calculates the actual results when run; numerical results have not yet been verified.
+
+## Limitations and Future Improvements
+The dataset is simulated, so the results may not reflect actual lending conditions. A single decision tree can also miss more complex relationships in the data. In the future, I would compare the model with logistic regression and random forest, use cross-validation, and test it on real lending data. I would also evaluate fairness and probability calibration before considering any real-world use.
+
+## Conclusion
+This project helped me explore how machine learning can be applied to finance and credit risk analysis. A decision tree provides a straightforward way to understand the factors associated with loan defaults, although it should not be used on its own to make actual lending decisions.
